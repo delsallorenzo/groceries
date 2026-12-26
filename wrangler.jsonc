@@ -1,0 +1,9 @@
+{
+  "name": "groceries",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "public", "run_worker_first": ["/api/*"] },
+  "preview_urls": false,
+  // No database_id: wrangler finds the database by its name at deploy time.
+  "d1_databases": [{ "binding": "DB", "database_name": "groceries" }]
+}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Groceries</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="data:,">
+<link rel="preload" href="/suse-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<form id="login" hidden>
+  <label for="key">Key</label>
+  <input id="key" type="password" autocomplete="current-password" required>
+  <button>Enter</button>
+</form>
+
+<div id="app" hidden>
+  <aside aria-label="Shopping list">
+    <ul id="list"></ul>
+    <div id="panel" hidden><textarea id="notes" aria-label="Notes" placeholder="• write a note" maxlength="4000"></textarea></div>
+    <footer>
+      <button id="note" type="button" aria-controls="panel" aria-expanded="false">Notes</button>
+      <button id="copy" type="button">Copy</button>
+      <button id="clear" type="button">Clear taken</button>
+      <a href="#catalogue" aria-label="Go to the catalogue">↓</a>
+      <span id="state" role="status"></span>
+    </footer>
+  </aside>
+
+  <main id="catalogue" aria-label="Catalogue">
+    <div id="words"></div>
+    <footer>
+      <input id="q" size="4" placeholder="Add" aria-label="Add products, separated by commas" autocomplete="off" autocapitalize="sentences" maxlength="4000" enterkeyhint="done">
+      <button id="plus" type="button" disabled aria-label="Confirm">+</button>
+      <button id="edit" type="button" aria-pressed="false">Edit</button>
+      <button id="info" type="button" popovertarget="help">Info</button>
+    </footer>
+    <dl id="help" popover aria-label="How it works">
+      <dt>Catalogue</dt><dd>Click: on the list, or off</dd>
+      <dt>List</dt><dd>Click: taken. − + changes the quantity</dd>
+      <dt>Add</dt><dd>Several at once with commas: milk, eggs x6. Or paste a list</dd>
+      <dt>Edit</dt><dd>Click a word and rewrite it. Empty: it is deleted</dd>
+      <dt>Notes</dt><dd>A separate list</dd>
+      <dt>Copy</dt><dd>List and notes, without what is taken</dd>
+      <dt class="pinch">Pinch</dt><dd class="pinch">Bigger catalogue</dd>
+      <dt>Offline</dt><dd>Works, saves later. Except creating and deleting</dd>
+    </dl>
+  </main>
+</div>
+
+<p id="error" role="alert"></p>
+</body>
+</html>

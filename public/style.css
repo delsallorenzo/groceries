@@ -1,0 +1,112 @@
+@font-face { font-family: "SUSE Mono"; src: url(/suse-mono.woff2) format("woff2"); font-weight: 100 800; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --bg: #fff; --fg: #000;
+  --dim: .3;                             /* catalogue: not on the list. List: already taken */
+  --size: 16px;                          /* catalogue; pinching takes it up to 40px (app.js) */
+  --row: calc(var(--size) * 1.75);       /* line height 175%: whole pixels at every 4px step */
+  --pad: 16px;
+}
+@media (prefers-color-scheme: dark) { :root { --bg: #000; --fg: #fff; } }
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 400 16px/20px "SUSE Mono", ui-monospace, monospace;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
+button, input, textarea { font: inherit; letter-spacing: inherit; text-transform: inherit; color: inherit; background: none; border: 0; padding: 0; border-radius: 0; }
+button { cursor: pointer; touch-action: manipulation; text-align: left; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+ul { margin: 0; padding: 0; list-style: none; }
+
+#app { display: grid; grid-template-columns: 1fr 1fr; height: 100dvh; text-transform: lowercase; }
+main, aside { display: flex; flex-direction: column; min-width: 0; padding: 12px var(--pad) 0; }
+
+/* Text lines are exactly one row high and the boxes a whole number of rows, so no row is ever cut */
+#words, #list { margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); }
+#words :focus-visible, #list :focus-visible { outline-offset: -2px; }
+@media (min-width: 900px) {
+  #words, #list { flex: none; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; }
+  #words { height: round(down, 100dvh - 64px, var(--row)); }
+  #list { height: round(down, 100dvh - 64px - var(--panel, 0px), 28px); }
+  aside:has(#panel:not([hidden])) { --panel: calc(round(down, 40dvh, 28px) + 25px); }
+}
+
+/* List */
+#list { line-height: 28px; }
+#list li { display: flex; align-items: baseline; gap: 16px; }
+.name[aria-pressed=true] { opacity: var(--dim); text-decoration: line-through; }
+.qty { display: flex; }
+.qty button { width: 28px; text-align: center; }
+@media (hover: hover) {
+  .qty { opacity: 0; }
+  li:hover .qty, li:has(:focus-visible) .qty { opacity: 1; }
+}
+
+/* Catalogue */
+#words { display: flex; flex-wrap: wrap; align-content: start; gap: 0 32px; font-size: var(--size); line-height: var(--row); }
+#words button { opacity: var(--dim); }
+@media (hover: hover) { #words button:hover { opacity: .6; } }
+#words [aria-pressed=true], #words [aria-pressed=true]:hover { opacity: 1; }
+#words span { min-width: 1ch; cursor: text; outline: 0; }
+#words span:hover, #words span:focus { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
+
+/* Controls: one line at the bottom of each column */
+footer { position: sticky; bottom: 0; display: flex; gap: 32px; align-items: center; min-height: 52px; margin-top: auto; background: var(--bg); }
+footer button, footer a { height: 44px; display: flex; align-items: center; color: inherit; text-decoration: none; }
+footer button:hover { text-decoration: underline; text-underline-offset: 3px; }
+footer a { display: none; }
+#state { margin-left: auto; }
+#q { min-width: 0; height: 44px; outline: 0; }
+#q::placeholder { color: inherit; opacity: 1; }
+#q:focus::placeholder { opacity: var(--dim); }
+/* While adding, + takes the place of Edit */
+#plus { display: none; min-width: 28px; }
+#plus:disabled { opacity: var(--dim); cursor: default; text-decoration: none; }
+footer:has(#q:focus, #q:not(:placeholder-shown), #plus:focus) #plus { display: flex; }
+footer:has(#q:focus, #q:not(:placeholder-shown), #plus:focus) #edit { display: none; }
+
+/* Info: a native popover, so Esc and a click outside close it */
+#info { margin-left: auto; }
+#help { position: fixed; inset: auto var(--pad) 60px auto; width: min(520px, 100% - 2 * var(--pad)); max-height: calc(100dvh - 76px); overflow-y: auto; margin: 0; padding: 12px 16px; border: 1px solid; background: var(--bg); color: var(--fg); }
+#help:popover-open { display: grid; grid-template-columns: max-content 1fr; gap: 8px 24px; }
+#help dt { opacity: .6; }
+#help dd { margin: 0; }
+@media (hover: none) { #help .pinch { display: none; } }
+
+/* Notes: a panel at the bottom of the list column */
+#panel { margin-top: auto; padding: 12px 0; border-top: 1px solid; }
+#panel:not([hidden]) + footer { margin-top: 0; }
+#notes { display: block; width: 100%; height: round(down, 40dvh, 28px); line-height: 28px; overflow-y: auto; outline: 0; resize: none; }
+#notes::placeholder { color: inherit; opacity: var(--dim); }
+
+@media (max-width: 899px) {
+  #app { display: block; height: auto; }
+  main { min-height: 100dvh; }
+  aside { padding-top: calc(var(--pad) + env(safe-area-inset-top, 0px)); }
+  aside:not(:has(li)) a { display: none; }
+  #panel { margin-top: 16px; }
+  main footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  footer a { display: flex; justify-content: center; min-width: 28px; }
+  footer { gap: 24px; }
+  footer button { white-space: nowrap; }
+  aside footer { flex-wrap: wrap; gap: 0 24px; }
+  #list li { align-items: center; }
+  .name { flex: 1; min-width: 0; padding: 8px 0; }
+  .qty button { width: 44px; height: 44px; }
+  #words { gap: 0 24px; }
+  #words > * { padding: 6px 0; }
+}
+
+#login { min-height: 100dvh; display: flex; align-items: center; justify-content: center; gap: 16px; padding: var(--pad); }
+#login input { min-width: 0; width: 200px; height: 44px; border-bottom: 1px solid; outline-offset: 4px; }
+#login button { height: 44px; }
+
+#error { position: fixed; z-index: 3; left: 16px; bottom: 16px; max-width: calc(100% - 32px); margin: 0; padding: 10px 14px; background: var(--fg); color: var(--bg); }
+#error:empty { display: none; }
+
+@media print {
+  main, footer, .qty { display: none !important; }
+  #app { display: block; height: auto; } #list { height: auto; overflow: visible; }
+}
