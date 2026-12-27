@@ -1,7 +1,7 @@
 const plain = s => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().trim();
 
-// The order on screen: what is always bought first, then what is bought now and then.
-export const inOrder = items => [...items].sort((a, b) => a.rare - b.rare || a.name.localeCompare(b.name));
+// The order everywhere, on screen and in the copied text: alphabetical.
+export const inOrder = items => [...items].sort((a, b) => a.name.localeCompare(b.name));
 
 export const sameName = (a, b) => plain(a) === plain(b);
 

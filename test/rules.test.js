@@ -13,9 +13,9 @@ test("the sample catalogue has no product twice", () => {
 
 test("names are compared without accents or case", () => assert.ok(sameName("creme fraiche ", "Crème fraîche")));
 
-test("on screen: always-bought products first, then the occasional ones, each alphabetical", () => {
-  const all = [item("Vinegar", { rare: 1 }), item("Eggs"), item("Batteries", { rare: 1 }), item("Apples")];
-  assert.deepEqual(inOrder(all).map(x => x.name), ["Apples", "Eggs", "Batteries", "Vinegar"]);
+test("on screen: alphabetical, whatever is bought often or now and then, without regard to accents or case", () => {
+  const all = [item("Vinegar", { rare: 1 }), item("Eggs"), item("Batteries", { rare: 1 }), item("apples"), item("Éclairs")];
+  assert.deepEqual(inOrder(all).map(x => x.name), ["apples", "Batteries", "Éclairs", "Eggs", "Vinegar"]);
 });
 
 test("the copied text has a title for list and notes, and leaves out what is taken", () => {
