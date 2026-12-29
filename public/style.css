@@ -54,7 +54,8 @@ main, aside { display: flex; flex-direction: column; min-width: 0; padding: 12px
 
 /* Controls: one line at the bottom of each column */
 footer { position: sticky; bottom: 0; display: flex; gap: 32px; align-items: center; min-height: 52px; margin-top: auto; background: var(--bg); }
-footer button, footer a { height: 44px; display: flex; align-items: center; color: inherit; text-decoration: none; }
+footer button, footer a { height: 44px; display: flex; align-items: center; color: inherit; text-decoration: none; white-space: nowrap; }
+@media (max-width: 1023px) { aside footer { gap: 24px; } }  /* four buttons in half a small window */
 footer button:hover { text-decoration: underline; text-underline-offset: 3px; }
 footer a { display: none; }
 #state { margin-left: auto; }
@@ -90,7 +91,6 @@ footer:has(#q:focus, #q:not(:placeholder-shown), #plus:focus) #edit { display: n
   main footer { padding-bottom: env(safe-area-inset-bottom, 0px); }
   footer a { display: flex; justify-content: center; min-width: 28px; }
   footer { gap: 24px; }
-  footer button { white-space: nowrap; }
   aside footer { flex-wrap: wrap; gap: 0 24px; }
   #list li { align-items: center; }
   .name { flex: 1; min-width: 0; padding: 8px 0; }

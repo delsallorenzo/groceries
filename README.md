@@ -7,6 +7,7 @@ A shopping list for one person. The whole catalogue is on screen: click a word a
 - **Several at once**: `milk, eggs x6, tofu`, or paste a list with one product per line. Unknown products join the catalogue.
 - **Edit in place**: press Edit, click a word, rewrite it. Empty it to delete the product.
 - **Notes**: a bulleted list of its own. Copy puts list and notes on the clipboard.
+- **Clear taken, Clear all**: take off what is already bought, or empty the list. Notes and catalogue stay.
 - **Pinch on the trackpad**: the words grow from 16 to 40 px and reflow. Lists scroll by whole rows, as in a terminal.
 - **Works in a shop with no signal**: changes show at once and are sent when the connection is back. Only creating and deleting products needs the network.
 - **The tab icon** is the number of products still to take.

@@ -117,6 +117,7 @@ function render() {
 
   drawIcon(wanted.filter(x => !x.taken).length);
   $("clear").hidden = !wanted.some(x => x.taken);
+  $("clear-all").hidden = !wanted.length;
   $("copy").hidden = !wanted.some(x => !x.taken) && !noteLines(notes).length;
   showNotes();
   $("list").replaceChildren(...inOrder(wanted).map(x => el("li", {},
@@ -148,6 +149,7 @@ $("list").onclick = e => {
 };
 
 $("clear").onclick = () => change(...items.filter(x => x.taken).map(remove));
+$("clear-all").onclick = () => confirm("Clear the whole list? Notes stay.") && change(...items.filter(x => x.qty).map(remove));
 
 $("copy").onclick = async () => {
   try { await navigator.clipboard.writeText(asText(items, notes)); $("copy").textContent = "Copied"; }
